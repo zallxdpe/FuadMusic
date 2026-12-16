@@ -1,0 +1,14 @@
+[package]
+name = "fuadmusic-core"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0"
+description = "FuadMusic performance-oriented core: audio cache eviction planner, parsing, and scheduling logic"
+
+[dependencies]
+jni.workspace = true
+
+[lib]
+name = "fuadmusic_core"
+crate-type = ["cdylib", "rlib"]
+
