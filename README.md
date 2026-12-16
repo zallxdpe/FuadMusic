@@ -4,17 +4,18 @@ FuadMusic is a music player for Android, based on [Metrolist](https://github.com
 
 ## What changed vs upstream Metrolist
 
-- **Rebrand** to FuadMusic (`com.fuadmusic.app` on Android, `com.fuadmusic.app` bundle id on iOS).
+- **Rebrand** to FuadMusic (`com.fuadmusic.app` on Android).
 - **Liquid glass** player background style (blurred artwork, translucent glass gradient, animated specular highlight).
 - **Music alarm** on Android: schedule an exact alarm that starts playback of the last queue (hour/minute/repeat settings, survives reboot).
 - **Rust core** (`rust/fuadmusic-core`): budgeted LRU cache eviction planner, duration parsing, retry backoff — wired through JNI on Android with a pure-Kotlin fallback.
 - Performance-oriented release profile for the Rust core (LTO fat, codegen-units=1, panic=abort, strip).
+- Per-ABI APK splits: `arm64-v8a`, `armeabi-v7a`, universal.
 
 ## Status (v0.1.0)
 
-- Android debug APK built and verified (`com.fuadmusic.app.debug`, minSdk 24, targetSdk 37, ARM64/ARMv7/x86/x86_64).
+- Android APKs built and verified per ABI (`com.fuadmusic.app.debug`, minSdk 24, targetSdk 37) — see the [releases/v0.1.0-assets branch](https://github.com/zallxdpe/FuadMusic/tree/releases/v0.1.0-assets) and the [v0.1.0 release](https://github.com/zallxdpe/FuadMusic/releases/tag/v0.1.0).
 - Rust core: `cargo test` 6/6 passed; release build ~354 KB (host build).
-- iOS: source tree is rebranded and ready, but building/signing requires macOS + Xcode (see `fuadmusic-plan.md`).
+- iOS: **out of scope** (dropped by owner decision, 2026-12-16). No iOS targets are maintained.
 
 ## Building
 

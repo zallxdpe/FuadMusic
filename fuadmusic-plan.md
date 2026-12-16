@@ -29,7 +29,7 @@ Karena UI-nya sudah Compose Multiplatform (bukan Dart), **rewrite total ke Rust 
 - Komponen baru `shared/ui/components/LiquidGlassBackground.kt`: artwork blur + overlay kaca (gradient translusen + specular highlight bergerak + scrim legibilitas).
 - Dihubungkan ke seluruh `when` ekshaustif: `PlayerScreen.kt`, `PlayerArtworkBackground.kt` (2 lokasi), `LyricsView.kt`, pilihan pengaturan di `AppearanceSettingsRegistration.kt`, string `liquid_glass`.
 
-### 2.3 Alarm musik (selesai di Android; iOS berupa roadmap)
+### 2.3 Alarm musik (selesai di Android; iOS: OUT OF SCOPE — di-drop atas keputusan pemilik, 2026-12-16)
 - Shared settings: `alarmEnabled`, `alarmHour`, `alarmMinute`, `alarmRepeatDays` (bitmask Sen=bit0 … Min=bit6; 0 = sekali).
 - UI pengaturan: grup "Music alarm" di halaman Playback (switch, slider jam/menit, repeat sekali/harian/hari kerja/weekend) — Android saja.
 - Android: `MusicAlarmScheduler` (AlarmManager `setAlarmClock`, fallback `setWindow` bila izin exact alarm ditolak), `MusicAlarmReceiver` (fire/reschedule, `BOOT_COMPLETED`, `TIME_SET`, `TIMEZONE_CHANGED`), reschedule saat app start, `MusicService.ACTION_START_ALARM_PLAYBACK` memutar queue persist terakhir.
@@ -48,7 +48,7 @@ Karena UI-nya sudah Compose Multiplatform (bukan Dart), **rewrite total ke Rust 
 | Rust core (`cargo test` + `cargo build --release`) | ✅ lulus di cloud (Rust 1.100.1) |
 | Rebrand + kode fitur | ✅ ditulis, tapi **belum diverifikasi kompilasi Kotlin** |
 | Android APK | ❌ belum dibangun di cloud — butuh JDK 25 (sudah terpasang di `/opt/jdk25`), Android SDK + build-tools + NDK 30; disk/带宽 cloud kurang (butuh ~6-8 GB). Ada 1 upaya `gradlew :shared:compileCommonMainKotlinMetadata` yang terputus (unduhan Gradle 9.9.3 + deps). |
-| iOS | ❌ tidak mungkin di cloud (butuh macOS + Xcode). Rust core bisa dibangun untuk iOS via `cargo lipo`/`cargo-xcframework`. |
+| iOS | ⛔ OUT OF SCOPE — pengembangan iOS dihentikan atas keputusan pemilik (16 Des 2026). Tidak ada build/target iOS yang dipelihara. |
 
 **Risiko yang harus diverifikasi manusia:** semua edit Kotlin belum melewati compiler — lakukan `./gradlew :shared:compileCommonMainKotlinMetadata` lalu `./gradlew :androidApp:assembleDebug` di mesin lokal.
 
